@@ -1,12 +1,11 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { button, field, label, linkButton, primaryButton } from "@/components/panel/ui";
 import { momentLabel, now, shortDate } from "@/lib/board/dates";
-import { logOf, newId, sortedProjects, stageOf, stepsOf } from "@/lib/board/model";
+import { logOf, NEW_PROJECT, newId, stageOf, stepsOf } from "@/lib/board/model";
 import { priorities, requestTypes, type BoardData, type BoardRequest, type LogEntry, type RequestDraft, type RequestPatch, type Stage } from "@/lib/board/types";
 import { AutosaveField } from "./autosave";
 import { Dialog } from "./dialog";
 
-export const NEW_PROJECT = "+";
 const area = `${field} field-sizing-content resize-y leading-normal`;
 const titleArea = "field-sizing-content resize-none text-[22px] leading-tight font-bold";
 const pair = "grid gap-3.5 sm:grid-cols-2";
@@ -278,8 +277,7 @@ type NewRequestProps = {
 export function NewRequest({ data, draft, onDraft, onCreate, onClose, toast }: NewRequestProps) {
   const [projectName, setProjectName] = useState("");
   const [error, setError] = useState("");
-  const projectId = draft.projectId || (sortedProjects(data).length ? "" : NEW_PROJECT);
-  const isNewProject = projectId === NEW_PROJECT;
+  const isNewProject = draft.projectId === NEW_PROJECT;
   const set = (key: keyof RequestDraft) => (e: { target: { value: string } }) => onDraft({ ...draft, [key]: e.target.value });
 
   useEffect(() => {
@@ -290,7 +288,7 @@ export function NewRequest({ data, draft, onDraft, onCreate, onClose, toast }: N
     const problem = !draft.title.trim() ? "Escribí qué hay que hacer." : isNewProject && !projectName.trim() ? "Poné el nombre del proyecto nuevo." : "";
     setError(problem);
     if (problem) return document.getElementById(draft.title.trim() ? "tarea-proyecto" : "tarea-titulo")?.focus();
-    onCreate({ ...draft, projectId }, projectName.trim());
+    onCreate(draft, projectName.trim());
   };
 
   return (
@@ -323,7 +321,7 @@ export function NewRequest({ data, draft, onDraft, onCreate, onClose, toast }: N
         <div className={pair}>
           <label className={label}>
             Proyecto
-            <select value={projectId} onChange={set("projectId")} className={field}>
+            <select value={draft.projectId} onChange={set("projectId")} className={field}>
               <option value="">Sin proyecto</option>
               <ProjectOptions data={data} />
               <option value={NEW_PROJECT}>Proyecto nuevo…</option>

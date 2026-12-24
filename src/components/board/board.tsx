@@ -17,6 +17,7 @@ import {
   isWork,
   matches,
   newId,
+  NEW_PROJECT,
   nextOrder,
   projectColor,
   projectColors,
@@ -27,7 +28,7 @@ import {
 } from "@/lib/board/model";
 import type { BoardData, BoardRequest, BoardStore, LogEntry, Project, RequestDraft, RequestPatch, Stage } from "@/lib/board/types";
 import { Card } from "./card";
-import { NEW_PROJECT, NewRequest, RequestSheet } from "./request-sheet";
+import { NewRequest, RequestSheet } from "./request-sheet";
 import { ArchiveDialog, ProjectDialog, StagesDialog, SummaryDialog } from "./side-dialogs";
 import { useCardDrag, type DropTarget } from "./use-card-drag";
 

@@ -114,10 +114,13 @@ export const nextOrder = (data: BoardData, stage: Stage) => Math.max(0, ...inSta
 
 export const sortedProjects = (data: BoardData) => data.projects.filter((p) => !p.archived).sort((a, b) => a.createdAt - b.createdAt);
 
+/** En el formulario, en vez del id: crear un proyecto junto con la tarea. */
+export const NEW_PROJECT = "+";
+
 export const emptyDraft = (data: BoardData, projectId: string): RequestDraft => ({
   title: "",
   details: "",
-  projectId: projectId || (sortedProjects(data)[0]?.id ?? ""),
+  projectId: projectId || (sortedProjects(data)[0]?.id ?? NEW_PROJECT),
   type: emptyRequest.type,
   priority: emptyRequest.priority,
   owner: "",
