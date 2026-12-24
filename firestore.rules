@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Quién puede leer y escribir en el panel. Para publicarlas:
+// firebase deploy --only firestore
+//
+// Tener una cuenta no alcanza: hace falta un documento en `members` cuyo nombre sea el
+// identificador (UID) de esa cuenta. Se usa el UID y no el correo porque el UID lo asigna
+// Firebase: nadie puede registrarse con el de otra persona.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMember() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+
+    // Cada uno puede ver si tiene acceso. Las altas y bajas se hacen desde la consola de
+    // Firebase, que no pasa por estas reglas: desde la web nadie se puede dar permiso.
+    match /members/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Tablero: cada tarea es un `request`
+    match /requests/{id} {
+      allow read, delete: if isMember();
+      allow create, update: if isMember()
+        && request.resource.data.number is int
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200;
+    }
+    match /projects/{id} {
+      allow read: if isMember();
+      // Los proyectos se archivan, no se borran: sus tareas quedarían sueltas.
+      allow create, update: if isMember()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0;
+    }
+    match /settings/{id} {
+      allow read: if isMember();
+      allow create, update: if isMember();
+    }
+
+    // Todo lo que no está nombrado arriba queda cerrado.
+  }
+}
