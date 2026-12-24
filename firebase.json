@@ -1,0 +1,11 @@
+{
+  "firestore": {
+    "location": "southamerica-east1",
+    "rules": "firestore.rules"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  }
+}

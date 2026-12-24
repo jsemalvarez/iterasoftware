@@ -46,3 +46,43 @@ La landing v1c envía los mensajes por correo con [Resend](https://resend.com). 
 | `CONTACT_FROM` | Remitente, con un dominio verificado en Resend. Por ejemplo `Itera Software <web@iterasoftware.com>` |
 
 Sin esas variables, en desarrollo el formulario funciona en modo de prueba (no envía nada) y en producción muestra un error con el correo de contacto.
+
+## Panel
+
+`/panel` es la parte privada de la web. Se entra con correo y contraseña ([Firebase](https://firebase.google.com) Authentication) y los datos se guardan en Firestore. Hoy tiene una sección, el tablero de tareas en `/panel/tablero`.
+
+El proyecto de Firebase es [`iterasoftware`](https://console.firebase.google.com/project/iterasoftware/overview), con la base en San Pablo.
+
+Variables para `.env.local` (y para el hosting). Se ven con `firebase apps:sdkconfig WEB` y no son secretas: lo que protege los datos son las reglas.
+
+| Variable | Campo en Firebase |
+| --- | --- |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` | `apiKey` |
+| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | `authDomain` |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | `projectId` |
+| `NEXT_PUBLIC_FIREBASE_APP_ID` | `appId` |
+
+Quedan fijas al compilar: si cambian, hay que volver a publicar la web. Sin ellas, en desarrollo el panel funciona en modo de prueba (con datos de ejemplo, no guarda nada) y en producción avisa que no está configurado.
+
+### Reglas de acceso
+
+Están en `firestore.rules`. Cada vez que cambian hay que publicarlas:
+
+```bash
+firebase deploy --only firestore
+```
+
+### Dar o quitar acceso
+
+No hay pantalla de registro. Para sumar a alguien, desde la consola de Firebase:
+
+1. En Authentication > Usuarios, agregar el usuario con su correo y una contraseña, y copiar su UID.
+2. En Firestore Database, crear en la colección `members` un documento cuyo ID sea ese UID, con el campo de texto `name` (el nombre que se ve en el panel).
+
+Tener cuenta sin ese documento no alcanza para entrar. Para quitar el acceso se borra el documento.
+
+### Agregar una sección
+
+1. Sumarla en `src/lib/panel-sections.ts`.
+2. Crear su página en `src/app/panel/`.
+3. Habilitar sus datos en `firestore.rules` y publicar las reglas.

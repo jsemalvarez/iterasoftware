@@ -35,6 +35,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-column: var(--column);
+  --color-danger: var(--danger);
   --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
@@ -330,4 +333,39 @@ html {
   .check-draw {
     animation: none;
   }
+}
+
+/* ── Panel privado: sigue el tema claro u oscuro de cada equipo ── */
+.panel {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #0b0f14);
+  --foreground: light-dark(#0b0f14, #e8edf2);
+  --muted: light-dark(#545d66, #a0acb8);
+  --line: light-dark(#d4d6d6, #2c3947);
+  --surface: light-dark(#ffffff, #1c2631);
+  --column: light-dark(#f0f0ed, #121922);
+  --danger: light-dark(#b3261a, #ff8f80);
+  --focus: light-dark(#0b0f14, #f5a524);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.panel,
+.panel * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 50%, transparent) transparent;
+}
+
+/* Junto a .panel: lo que va siempre oscuro o siempre claro */
+.panel-dark {
+  color-scheme: dark;
+}
+
+.panel-light {
+  color-scheme: light;
+}
+
+.panel :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
