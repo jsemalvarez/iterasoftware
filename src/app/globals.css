@@ -57,26 +57,6 @@ body {
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
-/* Línea de escaneo que recorre la pantalla */
-.scanline {
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--accent) 12%, transparent),
-    transparent
-  );
-  animation: scan 7s linear infinite;
-}
-
-@keyframes scan {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100vh);
-  }
-}
-
 .rotate-slow {
   animation: spin 14s linear infinite;
   transform-origin: center;
@@ -89,7 +69,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scanline,
   .rotate-slow {
     animation: none;
   }

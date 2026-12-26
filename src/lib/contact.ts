@@ -1,6 +1,9 @@
-/** Reglas del formulario de contacto, compartidas por el navegador y el servidor. */
+/** Datos y reglas del formulario de contacto. */
 
 import { services } from "./services";
+
+/** Casilla que se muestra en la web y recibe las consultas. */
+export const CONTACT_EMAIL = "contacto@iterasoftware.com.ar";
 
 export const contactTopics: string[] = [...services.map((s) => s.title), "Todavía no sé"];
 
@@ -15,8 +18,8 @@ export type ContactValues = {
 export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
 
 export type ContactState = {
-  /** `preview`: todo bien, pero falta configurar el correo (solo en desarrollo). */
-  status: "idle" | "sent" | "preview" | "invalid" | "busy" | "error";
+  /** `preview`: todo bien, pero en desarrollo no se envía nada. */
+  status: "idle" | "sent" | "preview" | "invalid" | "error";
   errors?: ContactErrors;
   values?: ContactValues;
 };
