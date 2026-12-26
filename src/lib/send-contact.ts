@@ -1,12 +1,12 @@
 /**
  * Envío del formulario de contacto con FormSubmit (https://formsubmit.co): no
- * usa claves y se llama desde el navegador. Por ahora va el correo; el alias que
- * dio FormSubmit es 81e5c9986dd5913f27e3d683c0ad441e y lo puede reemplazar.
+ * usa claves y se llama desde el navegador. En lugar del correo va el alias que
+ * FormSubmit dio al activar la casilla `CONTACT_EMAIL`.
  */
 
-import { CONTACT_EMAIL, readContact, TRAP_FIELD, validateContact, type ContactState } from "./contact";
+import { readContact, TRAP_FIELD, validateContact, type ContactState } from "./contact";
 
-const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const ENDPOINT = "https://formsubmit.co/ajax/81e5c9986dd5913f27e3d683c0ad441e";
 
 export async function sendContact(_previous: ContactState, data: FormData): Promise<ContactState> {
   const values = readContact(data);
