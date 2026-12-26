@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import LandingProximamente from "./proximamente";
 import LandingV1c from "./v1c";
 
 export type LandingVersion = {
@@ -25,17 +24,10 @@ export const landingVersions: LandingVersion[] = [
       "Hero 3D con una placa de circuito como ciudad, software a medida por capas, bots, capacitaciones, clientes y contacto.",
     Component: LandingV1c,
   },
-  {
-    slug: "proximamente",
-    label: "Próximamente",
-    date: "2026-11",
-    notes: "Página “Muy pronto” con blueprint, hero y tres capacidades.",
-    Component: LandingProximamente,
-  },
 ];
 
-/** Versión publicada en "/" hasta definir el diseño final. */
-const currentSlug = "proximamente";
+/** Versión publicada en "/". */
+const currentSlug = "v1c";
 
 export const currentLanding = landingVersions.find((v) => v.slug === currentSlug) ?? landingVersions[0];
 

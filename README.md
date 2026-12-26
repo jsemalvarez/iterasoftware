@@ -37,15 +37,11 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Formulario de contacto
 
-La landing v1c envía los mensajes por correo con [Resend](https://resend.com). Para que funcione hay que definir estas variables en `.env.local` (y en el hosting):
+La landing v1c envía los mensajes con [FormSubmit](https://formsubmit.co), desde el navegador y sin claves (`src/lib/send-contact.ts`). Llegan a la casilla `CONTACT_EMAIL` de `src/lib/contact.ts`, la misma que se muestra en la web.
 
-| Variable | Qué es |
-| --- | --- |
-| `RESEND_API_KEY` | Clave de la cuenta de Resend |
-| `CONTACT_TO` | Casilla que recibe las consultas |
-| `CONTACT_FROM` | Remitente, con un dominio verificado en Resend. Por ejemplo `Itera Software <web@iterasoftware.com>` |
+La primera vez que se envía desde la web publicada, FormSubmit manda a esa casilla un correo con un botón para activar el formulario. Hay que repetirlo si cambia la casilla.
 
-Sin esas variables, en desarrollo el formulario funciona en modo de prueba (no envía nada) y en producción muestra un error con el correo de contacto.
+En desarrollo el formulario funciona en modo de prueba y no envía nada.
 
 ## Panel
 

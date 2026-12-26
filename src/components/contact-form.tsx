@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type CSSProperties, type ReactNode, type SubmitEvent } from "react";
-import { sendContact } from "@/app/actions/contact";
 import {
   contactLimits,
   contactTopics,
@@ -13,6 +12,7 @@ import {
   type ContactState,
   type ContactValues,
 } from "@/lib/contact";
+import { sendContact } from "@/lib/send-contact";
 import { onTopicRequest } from "@/lib/topic-request";
 
 type Key = keyof ContactValues;
@@ -39,7 +39,7 @@ export function ContactForm({ email, onEnergy }: { email: string; onEnergy: (ene
   const [closed, setClosed] = useState<ContactState | null>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
 
-  // Cada respuesta del servidor trae sus propios errores
+  // Cada envío trae sus propios errores
   if (state !== seen) {
     setSeen(state);
     setErrors(state.errors ?? {});
@@ -112,7 +112,7 @@ export function ContactForm({ email, onEnergy }: { email: string; onEnergy: (ene
             </p>
             {state.status === "preview" && (
               <p className="mt-5 rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-accent">
-                Modo de prueba: el mensaje no se envió, falta configurar el correo.
+                Modo de prueba: en desarrollo el mensaje no se envía.
               </p>
             )}
             <button
@@ -176,10 +176,9 @@ export function ContactForm({ email, onEnergy }: { email: string; onEnergy: (ene
             </div>
 
             <div aria-live="polite">
-              {(state.status === "error" || state.status === "busy") && !pending && (
+              {state.status === "error" && !pending && (
                 <p className="rounded-lg border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-300">
-                  {state.status === "busy" ? "Recibimos varios mensajes seguidos. Probá de nuevo en unos minutos, " : "No pudimos enviar el mensaje. Probá de nuevo "}
-                  o escribinos a{" "}
+                  No pudimos enviar el mensaje. Probá de nuevo o escribinos a{" "}
                   <a href={`mailto:${email}`} className="underline underline-offset-4">
                     {email}
                   </a>

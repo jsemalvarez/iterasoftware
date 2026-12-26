@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BuildStory } from "@/components/build-story";
 import { ClientsSection } from "@/components/clients-section";
 import { ContactSection } from "@/components/contact-section";
@@ -9,12 +10,10 @@ import { SceneHero } from "@/components/scene-hero";
 import { TrainingStory } from "@/components/training-story";
 import { WordmarkFooter } from "@/components/wordmark-footer";
 import { clients } from "@/lib/clients";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { serviceLabel, services } from "@/lib/services";
 import { softwareLayers } from "@/lib/software-layers";
 import { trainingModules } from "@/lib/training";
-
-// TODO: confirmar el correo de contacto real antes de publicar.
-const CONTACT_EMAIL = "hola@iterasoftware.com";
 
 const nav = [
   { href: "#software", label: "Software a medida" },
@@ -35,7 +34,7 @@ export default function LandingV1c() {
   return (
     <div className="grain relative flex flex-1 flex-col">
       <header className="sticky top-0 z-30 h-[4.5rem] border-b border-line/60 bg-background/60 backdrop-blur-md">
-        <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between px-6 max-[359px]:px-3">
           <a href="#inicio" aria-label="Itera Software, inicio">
             <Logo />
           </a>
@@ -46,9 +45,24 @@ export default function LandingV1c() {
               </a>
             ))}
           </nav>
-          <a href="#contacto" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90">
-            Hablemos
-          </a>
+          <div className="flex items-center gap-2 max-[359px]:gap-0 sm:gap-3">
+            {/* Sin prefetch: el panel es para el equipo, no para que lo descargue cada visita. */}
+            <Link
+              href="/panel"
+              prefetch={false}
+              aria-label="Ingresar al panel"
+              title="Ingresar al panel"
+              className="flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:text-foreground"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+              </svg>
+            </Link>
+            <a href="#contacto" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90">
+              Hablemos
+            </a>
+          </div>
         </div>
       </header>
 

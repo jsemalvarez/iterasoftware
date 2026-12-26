@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { LocalTime } from "@/components/local-time";
 import { Logo } from "@/components/logo";
 
@@ -41,7 +42,13 @@ export function WordmarkFooter({ blurb, columns }: { blurb: string; columns: Col
                         href={l.href}
                         className="inline-block wrap-anywhere text-sm text-foreground/75 transition-all duration-300 hover:translate-x-1 hover:text-accent"
                       >
-                        {l.label}
+                        {/* Un correo que no entra en la columna se parte después de la arroba */}
+                        {l.label.split(/(?<=@)/).map((part, i) => (
+                          <Fragment key={i}>
+                            {i > 0 && <wbr />}
+                            {part}
+                          </Fragment>
+                        ))}
                       </a>
                     </li>
                   ))}
