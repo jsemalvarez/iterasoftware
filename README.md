@@ -39,7 +39,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 La landing v1c envía los mensajes con [FormSubmit](https://formsubmit.co), desde el navegador y sin claves (`src/lib/send-contact.ts`). Llegan a la casilla `CONTACT_EMAIL` de `src/lib/contact.ts`, la misma que se muestra en la web.
 
-La primera vez que se envía desde la web publicada, FormSubmit manda a esa casilla un correo con un botón para activar el formulario. Hay que repetirlo si cambia la casilla.
+En lugar del correo, el código usa el alias que FormSubmit dio al activar esa casilla. Si la casilla cambia, hay que enviar una vez a `https://formsubmit.co/ajax/<correo nuevo>`, activarla desde el correo que manda FormSubmit y poner el alias nuevo.
 
 En desarrollo el formulario funciona en modo de prueba y no envía nada.
 

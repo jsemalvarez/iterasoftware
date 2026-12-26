@@ -1,12 +1,12 @@
 /**
  * Envío del formulario de contacto con FormSubmit (https://formsubmit.co): no
- * usa claves y se llama desde el navegador. La primera vez que se envía desde la
- * web publicada, FormSubmit manda un correo a la casilla para activarla.
+ * usa claves y se llama desde el navegador. En lugar del correo va el alias que
+ * FormSubmit dio al activar la casilla `CONTACT_EMAIL`.
  */
 
-import { CONTACT_EMAIL, readContact, TRAP_FIELD, validateContact, type ContactState } from "./contact";
+import { readContact, TRAP_FIELD, validateContact, type ContactState } from "./contact";
 
-const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const ENDPOINT = "https://formsubmit.co/ajax/81e5c9986dd5913f27e3d683c0ad441e";
 
 export async function sendContact(_previous: ContactState, data: FormData): Promise<ContactState> {
   const values = readContact(data);
@@ -33,7 +33,8 @@ export async function sendContact(_previous: ContactState, data: FormData): Prom
         _subject: `Consulta de ${values.name}${values.company ? ` (${values.company})` : ""}`,
         _template: "table",
       }),
-      signal: AbortSignal.timeout(20_000),
+      // Hay días en que FormSubmit tarda más de un minuto en contestar
+      signal: AbortSignal.timeout(90_000),
     });
     // Aunque no lo haya enviado puede responder 200: lo que vale es `success`, que llega como texto
     const result = await response.json();
