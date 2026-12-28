@@ -64,8 +64,8 @@ export function BuildStory({ id, label, title, steps }: { id: string; label: str
       ref={ref}
       id={id}
       data-scene-track
-      className="relative border-t border-line"
-      style={{ height: `${count * 65 + 100}svh`, "--p": 0 } as CSSProperties}
+      className="relative h-[calc(var(--steps)*65svh+100svh)] border-t border-line phone:h-[calc(var(--steps)*max(50svh,15rem)+100svh)]"
+      style={{ "--steps": count, "--p": 0 } as CSSProperties}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <div aria-hidden className="blueprint absolute inset-0 opacity-60" />
