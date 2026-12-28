@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Scene3D } from "@/components/scene-3d";
+import { StepDots } from "@/components/step-dots";
 import { TopicLink } from "@/components/topic-link";
 import { scrollProgress } from "@/lib/scroll-progress";
 
@@ -57,7 +58,13 @@ export function TrainingStory({
   const learned = finished ? count : active;
 
   return (
-    <section ref={ref} id={id} data-scene-track className="relative border-t border-line" style={{ height: `${count * 75 + 100}svh`, "--p": 0 } as CSSProperties}>
+    <section
+      ref={ref}
+      id={id}
+      data-scene-track
+      className="relative h-[calc(var(--steps)*75svh+100svh)] border-t border-line phone:h-[calc(var(--steps)*max(45svh,15rem)+100svh)]"
+      style={{ "--steps": count, "--p": 0 } as CSSProperties}
+    >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
         <div className="glow-top absolute inset-0 opacity-50" aria-hidden />
         <Scene3D
@@ -71,13 +78,17 @@ export function TrainingStory({
             <h2 className="mt-3 short:mt-1! text-balance text-2xl font-semibold tracking-tight sm:text-4xl side:max-lg:text-3xl short:text-xl!">{title}</h2>
             <p className="mt-3 hidden leading-relaxed text-muted sm:block short:hidden!">{intro}</p>
 
-            <ol className="mt-5 md:mt-8 short:mt-3!">
+            <StepDots count={count} active={active} className="mt-5 short:mt-3!" />
+            <ol className="mt-5 md:mt-8 phone:mt-4 phone:grid short:mt-3!">
               {modules.map((m, i) => {
                 const on = i === active;
                 const done = i < learned;
                 return (
-                  <li key={m.title} className="relative pl-10">
-                    {i < count - 1 && <span aria-hidden className={`absolute bottom-0 left-[0.6875rem] top-8 w-px transition-colors duration-500 ${done ? "bg-accent" : "bg-line"}`} />}
+                  <li
+                    key={m.title}
+                    className={`relative pl-10 phone:col-start-1 phone:row-start-1 phone:transition-opacity ${on ? "phone:delay-150 phone:duration-300" : "phone:pointer-events-none phone:opacity-0 phone:duration-150"}`}
+                  >
+                    {i < count - 1 && <span aria-hidden className={`absolute bottom-0 left-[0.6875rem] top-8 w-px transition-colors duration-500 phone:hidden ${done ? "bg-accent" : "bg-line"}`} />}
                     <span
                       aria-hidden
                       className={`absolute left-0 top-1.5 grid size-6 place-items-center rounded-full border text-[11px] transition-colors duration-500 md:top-2.5 short:top-0.5! ${done ? "border-accent bg-accent text-background" : on ? "border-accent text-accent" : "border-line text-muted/60"}`}
@@ -95,14 +106,14 @@ export function TrainingStory({
                         type="button"
                         onClick={() => goTo(i)}
                         aria-current={on ? "step" : undefined}
-                        className={`py-1 text-left transition-colors duration-500 md:py-2 md:text-xl short:py-0.5! short:text-base! ${on ? "font-medium text-foreground" : done ? "text-foreground/70" : "text-muted/60 hover:text-muted"}`}
+                        className={`py-1 text-left transition-colors duration-500 md:py-2 md:text-xl phone:text-lg short:py-0.5! short:text-base! ${on ? "font-medium text-foreground" : done ? "text-foreground/70" : "text-muted/60 hover:text-muted"}`}
                       >
                         {m.title}
                       </button>
                     </h3>
-                    <div className={`grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none phone:grid-rows-[1fr] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <p className="overflow-hidden text-sm leading-relaxed text-muted md:text-base short:text-sm!">
-                        <span className="block min-h-[4.9rem] pb-3 md:min-h-[4rem] short:min-h-0! short:pb-1!">{m.text}</span>
+                        <span className="block min-h-[4.9rem] pb-3 md:min-h-[4rem] phone:min-h-0 short:min-h-0! short:pb-1!">{m.text}</span>
                       </p>
                     </div>
                   </li>
@@ -118,7 +129,7 @@ export function TrainingStory({
             </div>
             <TopicLink
               topic={topic}
-              className="group mt-6 hidden items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline md:inline-flex short:hidden!"
+              className="group mt-6 hidden items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline md:inline-flex phone:mt-0 phone:inline-flex phone:py-3 short:landscape:hidden!"
             >
               Armemos un plan para tu equipo
               <span aria-hidden className="transition-transform group-hover:translate-x-1">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Scene3D } from "@/components/scene-3d";
+import { StepDots } from "@/components/step-dots";
 import { scrollProgress } from "@/lib/scroll-progress";
 
 export type Layer = { title: string; text: string };
@@ -15,7 +16,11 @@ export function LayerStory({ id, label, title, layers }: { id: string; label: st
   // Va aparte de la escena para que la lista funcione también sin WebGL
   useEffect(() => {
     const onScroll = () => {
-      if (ref.current) setActive(Math.min(count - 1, Math.floor(scrollProgress(ref.current) * count)));
+      const el = ref.current;
+      if (!el) return;
+      const p = scrollProgress(el);
+      el.style.setProperty("--p", p.toFixed(4));
+      setActive(Math.min(count - 1, Math.floor(p * count)));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -23,7 +28,13 @@ export function LayerStory({ id, label, title, layers }: { id: string; label: st
   }, [count]);
 
   return (
-    <section ref={ref} id={id} data-scene-track className="relative border-y border-line" style={{ height: `${layers.length * 75 + 100}svh` }}>
+    <section
+      ref={ref}
+      id={id}
+      data-scene-track
+      className="relative h-[calc(var(--steps)*75svh+100svh)] border-y border-line phone:h-[calc(var(--steps)*max(45svh,15rem)+100svh)]"
+      style={{ "--steps": count, "--p": 0 } as CSSProperties}
+    >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
         <div className="glow-top absolute inset-0 rotate-180 opacity-60" aria-hidden />
         <Scene3D
@@ -46,18 +57,19 @@ export function LayerStory({ id, label, title, layers }: { id: string; label: st
           <div className="max-w-md md:max-w-xl side:max-lg:max-w-[43%] lg:max-w-md">
             <p className="font-mono text-xs uppercase tracking-widest text-accent short:text-[10px]">{label}</p>
             <h2 className="mt-3 short:mt-1! text-balance text-2xl font-semibold tracking-tight sm:text-4xl side:max-lg:text-3xl short:text-xl!">{title}</h2>
-            <ol className="mt-6 md:mt-10 short:mt-3!">
+            <StepDots count={count} active={active} className="mt-5 short:mt-3!" />
+            <ol className="mt-6 md:mt-10 phone:mt-4 phone:grid short:mt-3!">
               {layers.map((l, i) => {
                 const on = i === active;
                 return (
-                  <li key={l.title} className={`border-l-2 pl-5 transition-colors duration-500 ${on ? "border-accent" : "border-line"}`}>
-                    <h3 className={`flex items-baseline gap-3 py-1 transition-colors duration-500 md:py-2 md:text-xl short:py-0.5! short:text-base! ${on ? "font-medium text-foreground" : "text-muted/60"}`}>
+                  <li key={l.title} className={`border-l-2 pl-5 transition-colors duration-500 phone:col-start-1 phone:row-start-1 phone:transition-opacity ${on ? "border-accent phone:delay-150 phone:duration-300" : "border-line phone:opacity-0 phone:duration-150"}`}>
+                    <h3 className={`flex items-baseline gap-3 py-1 transition-colors duration-500 md:py-2 md:text-xl phone:text-lg short:py-0.5! short:text-base! ${on ? "font-medium text-foreground" : "text-muted/60"}`}>
                       <span className="font-mono text-xs">0{i + 1}</span>
                       {l.title}
                     </h3>
-                    <div className={`grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none phone:grid-rows-[1fr] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <p className="overflow-hidden text-sm leading-relaxed text-muted md:text-base short:text-sm!">
-                        <span className="block min-h-[4.9rem] pb-3 md:min-h-[4rem] short:min-h-0! short:pb-1!">{l.text}</span>
+                        <span className="block min-h-[4.9rem] pb-3 md:min-h-[4rem] phone:min-h-0 short:min-h-0! short:pb-1!">{l.text}</span>
                       </p>
                     </div>
                   </li>

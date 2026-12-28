@@ -86,7 +86,7 @@ export function ContactForm({ email, onEnergy }: { email: string; onEnergy: (ene
         <div aria-hidden className="mb-5 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
           <span className="flex items-center gap-2.5">
             <span className="size-2 rounded-full border border-muted/60" />
-            Entrada 01
+            Tu consulta
           </span>
           <span className="flex gap-1.5">
             {[0.2, 0.4, 0.6, 0.8, 1].map((mark) => (
@@ -162,8 +162,8 @@ export function ContactForm({ email, onEnergy }: { email: string; onEnergy: (ene
                 {...input("message")}
                 required
                 rows={3}
-                placeholder="Por ejemplo: cargamos los partes de producción a mano en planillas y los datos llegan tarde."
-                className={`${field} min-h-20 resize-y leading-relaxed`}
+                placeholder="Por ejemplo: pasamos los pedidos del correo a una planilla, a mano, y perdemos horas."
+                className={`${field} min-h-20 resize-y leading-relaxed max-[389px]:min-h-32`}
               />
             </Field>
 

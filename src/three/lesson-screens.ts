@@ -6,7 +6,7 @@ const ask = at(0.78, 0.86, 2.9, 0.5, 0.16);
 const answer = at(-0.62, -0.02, 3.22, 1, 0.16);
 const check = at(-0.62, -0.92, 3.22, 0.5, 0.16);
 
-/* Automatizar lo repetitivo */
+/* Automatizar tareas */
 const steps = ["Llega un correo", "Leer el adjunto", "Cargar los datos", "Avisar al equipo"];
 const nodes = [at(-1.2, 0.62, 1.8, 0.6, 0.18), at(1.2, 0.62, 1.8, 0.6, 0.18), at(1.2, -0.42, 1.8, 0.6, 0.18), at(-1.2, -0.42, 1.8, 0.6, 0.18)];
 const onSwitch = at(0, -1.06, 1.4, 0.34, 0.1);

@@ -3,9 +3,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { MountOptions } from "@/three/mount";
 
+/** Igual que la variante `phone` de globals.css. */
+const PHONE = "(width < 40rem), ((width < 48rem) and (aspect-ratio < 1))";
+
+/** En celular las escenas se preparan de a una, para no demorar la que se está viendo. */
+let queue: Promise<void> = Promise.resolve();
+
 /**
  * Escena 3D con carga diferida: three.js se descarga recién cuando el bloque
- * está por entrar en pantalla. Sin WebGL muestra el contenido de `fallback`.
+ * está por entrar en pantalla (en celular, con más anticipación). Sin WebGL muestra el contenido de `fallback`.
  */
 export function Scene3D({
   name,
@@ -27,26 +33,32 @@ export function Scene3D({
     if (!el) return;
     let cancelled = false;
     let unmount: (() => void) | undefined;
+    const phone = window.matchMedia(PHONE).matches;
+    const prepare = async () => {
+      if (cancelled) return;
+      try {
+        const { mountScene } = await import("@/three/mount");
+        if (cancelled) return;
+        const mounted = mountScene(el, {
+          name,
+          onStats: (a, b) => latest.current.onStats?.(a, b),
+          getEnergy: () => latest.current.energy,
+        });
+        unmount = mounted.unmount;
+        await mounted.ready;
+        if (!cancelled) setState("ready");
+      } catch {
+        if (!cancelled) setState("failed");
+      }
+    };
     const io = new IntersectionObserver(
-      async ([entry]) => {
+      ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
-        try {
-          const { mountScene } = await import("@/three/mount");
-          if (cancelled) return;
-          const mounted = mountScene(el, {
-            name,
-            onStats: (a, b) => latest.current.onStats?.(a, b),
-            getEnergy: () => latest.current.energy,
-          });
-          unmount = mounted.unmount;
-          await mounted.ready;
-          if (!cancelled) setState("ready");
-        } catch {
-          if (!cancelled) setState("failed");
-        }
+        if (phone) queue = queue.then(prepare);
+        else prepare();
       },
-      { rootMargin: "400px" },
+      { rootMargin: phone ? "150% 0px" : "400px" },
     );
     io.observe(el);
     return () => {

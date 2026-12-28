@@ -7,6 +7,13 @@
   }
 }
 
+/* Celular con el texto arriba y la escena abajo: angosto y sin entrar en `side` */
+@custom-variant phone {
+  @media (width < 40rem), ((width < 48rem) and (aspect-ratio < 1)) {
+    @slot;
+  }
+}
+
 /* Ventanas casi cuadradas: no sobra lugar ni al costado ni arriba */
 @custom-variant square {
   @media (width >= 48rem) and (aspect-ratio >= 0.85) and (aspect-ratio < 1.25) {

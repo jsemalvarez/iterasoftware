@@ -50,7 +50,7 @@ export function ClientsSection({ clients }: { clients: Client[] }) {
         <Reveal className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-widest text-accent">Clientes</p>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
-            Empresas que ya trabajan <span className="text-muted">con nosotros.</span>
+            Ya trabajan <span className="text-muted">con nosotros.</span>
           </h2>
         </Reveal>
       </div>

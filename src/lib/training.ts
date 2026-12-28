@@ -5,8 +5,8 @@ export const trainingModules = [
     text: "Pedirle bien las cosas, revisar lo que responde y cuidar los datos de la empresa.",
   },
   {
-    title: "Automatizar lo repetitivo",
-    text: "Detectar las tareas que se repiten y armar flujos simples, sin programar.",
+    title: "Automatizar tareas",
+    text: "Lograr que los datos de un correo se carguen solos, sin programar.",
   },
   {
     title: "Leer los datos",

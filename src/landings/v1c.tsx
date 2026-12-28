@@ -24,10 +24,10 @@ const nav = [
 ];
 
 const steps = [
-  { title: "Diagnóstico", text: "Vemos cómo trabaja tu equipo y elegimos la tarea que más tiempo libera." },
+  { title: "Diagnóstico", text: "Vemos cómo trabaja tu equipo y elegimos la tarea que más tiempo le lleva." },
   { title: "Prototipo", text: "Una primera versión con datos reales, en semanas." },
-  { title: "Puesta en marcha", text: "Integramos, capacitamos y medimos el impacto." },
-  { title: "Iteración", text: "Cada ciclo mejora lo que ya funciona." },
+  { title: "Puesta en marcha", text: "Lo conectamos a tus sistemas, capacitamos a tu equipo y medimos cuánto tiempo ahorra." },
+  { title: "Iteración", text: "Cada versión suma algo: leer fotos y PDF, armar un tablero o trabajar con otros bots." },
 ];
 
 export default function LandingV1c() {
@@ -69,15 +69,15 @@ export default function LandingV1c() {
       <main id="inicio" className="flex-1">
         <SceneHero scene="city" fallback={<IntegrationBeams />}>
           <div className="max-w-xl">
-            <p className="fade-up font-mono text-xs uppercase tracking-widest text-accent">Software · Industria · IA</p>
+            <p className="fade-up font-mono text-xs uppercase tracking-widest text-accent">Software · Bots · Capacitaciones</p>
             <h1
               className="fade-up mt-6 text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "80ms" }}
             >
-              Toda tu planta, <span className="text-accent">un solo circuito.</span>
+              Toda tu empresa, <span className="inline-block text-accent">un solo sistema.</span>
             </h1>
             <p className="fade-up mt-6 max-w-md text-lg text-muted" style={{ animationDelay: "160ms" }}>
-              Software a medida e inteligencia artificial para empresas industriales, desde la primera máquina hasta el tablero.
+              Software a medida e inteligencia artificial para empresas industriales.
             </p>
             <div className="fade-up mt-8 flex flex-wrap items-center gap-5" style={{ animationDelay: "240ms" }}>
               <MagneticLink href="#contacto" className="gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-background">
@@ -90,9 +90,9 @@ export default function LandingV1c() {
           </div>
         </SceneHero>
 
-        <LayerStory id="software" label={serviceLabel("software")} title="Tu software a medida, capa por capa." layers={softwareLayers} />
+        <LayerStory id="software" label={serviceLabel("software")} title="Hecho para tu empresa, capa por capa." layers={softwareLayers} />
 
-        <BuildStory id="bots" label={serviceLabel("bots")} title={["Del plano al bot,", "y otra vez."]} steps={steps} />
+        <BuildStory id="bots" label={serviceLabel("bots")} title={["Dejale lo repetitivo", "a un bot."]} steps={steps} />
 
         <TrainingStory
           id="capacitaciones"
