@@ -11,7 +11,7 @@ export type Step = { title: string; text: string };
 const revisions = [
   { at: 0, rev: "0.0", note: "Relevamiento" },
   { at: 0.25, rev: "0.1", note: "Prototipo en prueba" },
-  { at: 0.5, rev: "1.0", note: "En producción" },
+  { at: 0.5, rev: "1.0", note: "Funcionando" },
   { at: upgradesAt[0], rev: "1.1", note: "+ Lee fotos y PDF" },
   { at: upgradesAt[1], rev: "1.2", note: "+ Tablero en vivo" },
   { at: upgradesAt[2], rev: "1.3", note: "+ Dos bots más" },
@@ -20,8 +20,11 @@ const revisions = [
 /** Punto del recorrido al que lleva cada paso: con su etapa ya completa. */
 const stops = [0, 0.44, 0.7, 1];
 
-function output(orders: number, cycleTenths: number) {
-  if (!cycleTenths) return "Todavía sin publicar";
+/** Qué dice el cartel mientras el bot todavía no procesa pedidos, según la revisión. */
+const waiting = ["Todavía en diseño", "Todavía en prueba"];
+
+function output([orders, cycleTenths]: [orders: number, cycle: number], revision: number) {
+  if (!cycleTenths) return waiting[revision] ?? "Arrancando";
   const cycle = `${(cycleTenths / 10).toFixed(1).replace(".", ",")} s`;
   return orders ? `${orders} ${orders === 1 ? "pedido" : "pedidos"} · ${cycle} c/u` : `${cycle} por pedido`;
 }
@@ -82,7 +85,7 @@ export function BuildStory({ id, label, title, steps }: { id: string; label: str
           <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between md:gap-10">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-accent">{label}</p>
-              <h2 className="mt-3 text-balance text-2xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 text-balance text-2xl font-semibold tracking-tight max-[359px]:text-xl sm:text-4xl lg:text-5xl">
                 {title[0]} <span className="text-muted">{title[1]}</span>
               </h2>
             </div>
@@ -97,7 +100,7 @@ export function BuildStory({ id, label, title, steps }: { id: string; label: str
               </dd>
               <dt className="border-r border-line text-muted">Simulación</dt>
               <dd className="tabular-nums text-foreground/80">
-                {stats ? output(...stats) : "—"}
+                {stats ? output(stats, revision) : "—"}
               </dd>
             </dl>
           </div>

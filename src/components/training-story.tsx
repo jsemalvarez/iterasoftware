@@ -129,7 +129,7 @@ export function TrainingStory({
             </div>
             <TopicLink
               topic={topic}
-              className="group mt-6 hidden items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline md:inline-flex short:hidden!"
+              className="group mt-6 hidden items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline md:inline-flex phone:mt-0 phone:inline-flex phone:py-3 short:landscape:hidden!"
             >
               Armemos un plan para tu equipo
               <span aria-hidden className="transition-transform group-hover:translate-x-1">

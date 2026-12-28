@@ -115,7 +115,7 @@ const lives: ((stage: Stage) => Life)[] = [
     };
   },
 
-  // Lógica: un pedido recorre el diagrama y se enciende la línea de código que lo resuelve
+  // Reglas: un pedido recorre el diagrama y se enciende la línea de código que lo resuelve
   ({ add }) => {
     const size = flow[0].card;
     const ringMaterial = new LineMaterial({ color: WARM, linewidth: 3, transparent: true, opacity: 0 });

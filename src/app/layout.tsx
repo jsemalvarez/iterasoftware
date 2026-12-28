@@ -15,11 +15,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Itera Software — Software para la industria",
   description:
-    "Software a medida para la industria y automatización de procesos con inteligencia artificial.",
+    "Software a medida, bots y capacitaciones en IA para la industria.",
   openGraph: {
     title: "Itera Software — Software para la industria",
     description:
-      "Software a medida para la industria y automatización de procesos con inteligencia artificial.",
+      "Software a medida, bots y capacitaciones en IA para la industria.",
     type: "website",
     locale: "es_AR",
   },

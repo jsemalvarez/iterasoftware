@@ -6,7 +6,7 @@ export const panel = {
   list: at(1.59, -0.36, 1.36, 1.62, 0.32),
 };
 
-/* Lógica: cada nodo con su línea de código */
+/* Reglas: cada nodo con su línea de código */
 export const flow = [
   { label: "Nuevo pedido", card: at(-1.6, 0.82, 1.3, 0.48, 0.2), line: 0 },
   { label: "¿Hay stock?", card: at(-1.6, 0, 1.3, 0.48, 0.24), line: 2 },
